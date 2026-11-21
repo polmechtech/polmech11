@@ -28,6 +28,8 @@ const POLMECH_KEYWORDS = [
 export function isGearboxOffer(product: Pick<AllegroProduct, "name" | "id">) {
   if (ADDITIONAL_POLMECH_OFFER_IDS.has(product.id)) return true;
   const name = product.name.toLocaleLowerCase("pl-PL");
+  // Klucze przekładniowe do kół ciężarowych należą do oferty TrendEco, nie POLMECH.TECH.
+  if (/\bklucz(?:e|a|y|em|owi)?\b/u.test(name) && /(?:koł|kol|ciężar|ciezar|tir|planetarn|5200\s*nm|tc-58t)/u.test(name)) return false;
   return POLMECH_KEYWORDS.some((word) => name.includes(word));
 }
 
