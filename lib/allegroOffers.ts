@@ -12,7 +12,7 @@ export type AllegroProduct = {
   description?: string;
 };
 
-const SOURCE_URL = "https://trendeco.eu/api/allegro/offers";
+const SOURCE_URL = "https://trendeco.eu/api/allegro/offers?catalog=20261204";
 const EXCLUDED_OFFER_IDS = new Set(["18775311531"]);
 const ADDITIONAL_POLMECH_OFFER_IDS = new Set(["19044041381"]);
 const POLMECH_KEYWORDS = [
