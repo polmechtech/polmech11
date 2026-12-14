@@ -15,7 +15,7 @@ export type AllegroProduct = {
   description?: string;
 };
 
-const SOURCE_URL = "https://trendeco.eu/api/allegro/offers?catalog=20261204";
+const SOURCE_URL = "https://trendeco.eu/api/allegro/offers?catalog=polmech-live-v1";
 const EXCLUDED_OFFER_IDS = new Set(["18775311531"]);
 const ADDITIONAL_POLMECH_OFFER_IDS = new Set(["19044041381"]);
 const POLMECH_KEYWORDS = [
@@ -151,7 +151,7 @@ export async function getGearboxOffers(): Promise<AllegroProduct[]> {
       headers: { Accept: "application/json" },
     });
 
-    if (!response.ok) throw new Error("Catalog unavailable");
+    if (!response.ok || response.headers.get("X-Allegro-Cache") === "stale") throw new Error("Catalog unavailable");
 
     const data = (await response.json()) as AllegroProduct[];
     if (!Array.isArray(data) || data.length === 0) throw new Error("Invalid catalog response");
