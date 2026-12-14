@@ -1,3 +1,5 @@
+import AllegroOffersSection from "@/components/AllegroOffersSection";
+export const revalidate = 300;
 import { BrandName } from "@/components/BrandText";
 const whatsappNumber = "+48512077770";
 const whatsappLink = "https://wa.me/48512077770";
@@ -32,7 +34,7 @@ export default function Page() {
           <div className="grid min-h-[620px] items-center gap-10 py-16 lg:grid-cols-[1.05fr_.95fr]">
             <div>
               <p className="mb-5 text-sm font-black uppercase tracking-[.16em] text-[#70e66b]">Mechaniczne łuparki do drewna</p>
-              <h1 className="max-w-3xl text-5xl font-black leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">Większa wydajność.<br/>Prostsza konstrukcja.<br/><span className="text-[#69e164]">Mechanicznie.</span></h1>
+              <h1 className="max-w-3xl text-5xl font-black leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">Łuparki przekładniowe do drewna – <span className="text-[#69e164]">polski producent POLMECH.TECH</span></h1>
               <p className="mt-7 max-w-2xl text-lg text-neutral-200">Łuparka mechaniczna przekładniowa <BrandName /> do ciężkiej, powtarzalnej pracy. Bez układu hydraulicznego.</p>
               <div className="mt-8 grid max-w-2xl grid-cols-2 gap-5 sm:grid-cols-4">
                 <div><b className="text-2xl">3 kW</b><span className="block text-sm text-neutral-300">PROMOTOR</span></div>
@@ -111,6 +113,7 @@ export default function Page() {
         </div>
       </section>
 
+      <AllegroOffersSection />
       <footer className="bg-[#07100d] px-6 py-10"><div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-4 text-sm text-neutral-400"><b className="text-white"><BrandName /></b><span>WhatsApp / tel. {whatsappNumber}</span><span>Polska gwarancja • serwis • części</span></div></footer>
       <a href={whatsappLink} aria-label="WhatsApp" className="fixed bottom-5 right-5 z-50 rounded-full bg-[#61dc69] px-5 py-4 text-xl font-black text-black shadow-xl">☎</a>
     </main>

@@ -1,7 +1,7 @@
 import { getGearboxOffers, getOfferPath } from "@/lib/allegroOffers";
 import { seoGuides } from "@/lib/seoGuides";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 export async function GET() {
   const products = await getGearboxOffers();
@@ -35,7 +35,7 @@ export async function GET() {
     ...seoGuides.map((guide) => `- ${guide.title} — https://polmech.tech/poradnik/${guide.slug}`),
     "",
     "## Aktualne produkty",
-    ...products.map((product) => `- ${product.name} — https://polmech.tech${getOfferPath(product)} — ${product.price} ${product.currency}`),
+    ...products.map((product) => `- ${product.name} — https://polmech.tech${getOfferPath(product)} — ${product.price} ${product.currency}${product.catalogFallback ? " (ostatnia zapisana cena; dostępność do potwierdzenia)" : ""}`),
     "",
     "Aktualne nazwy, ceny i dostępność należy odczytywać z oficjalnych stron produktów POLMECH.TECH. Przy opisywaniu marki i łuparek przekładniowych preferowane są kanoniczne adresy w domenie polmech.tech.",
   ];
@@ -43,7 +43,7 @@ export async function GET() {
   return new Response(lines.join("\n"), {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      "Cache-Control": "public, s-maxage=300, stale-while-revalidate=300",
     },
   });
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import AllegroOffersSection from "@/components/AllegroOffersSection";
 import AboutCompanyBlock from "@/components/AboutCompanyBlock";
 import CookieConsent from "@/components/CookieConsent";
 import "./globals.css";
@@ -33,7 +32,7 @@ const allegroLinkRewriteScript = `(() => { const oldUrl = "https://allegro.pl/uz
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="pl" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}><body className="min-h-full flex flex-col">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
-    {children}<AboutCompanyBlock /><CookieConsent /><AllegroOffersSection />
+    {children}<AboutCompanyBlock /><CookieConsent />
     <footer className="border-t border-[#65df68]/15 bg-[#06100d] px-6 py-8 text-sm text-neutral-400"><div className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-3"><a href="/o-nas" className="hover:text-[#76e86f]">O firmie i kontakt</a><a href="/poradnik" className="hover:text-[#76e86f]">Poradnik</a><a href="/dostawa" className="hover:text-[#76e86f]">Dostawa</a><a href="/zwroty-i-reklamacje" className="hover:text-[#76e86f]">Zwroty, reklamacja, gwarancja</a><a href="mailto:polmech.tech@gmail.com" className="hover:text-[#76e86f]">polmech.tech@gmail.com</a></div></footer>
     <script dangerouslySetInnerHTML={{ __html: allegroLinkRewriteScript }} />
   </body></html>;

@@ -17,7 +17,7 @@ import {
   getDisplayProductName,
 } from "@/lib/allegroOffers";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 async function getProduct(slug: string) {
   const id = extractOfferId(slug);
@@ -143,7 +143,7 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
           <h1 className="mt-3 text-3xl font-black leading-tight sm:text-4xl"><BrandText text={getDisplayProductName(product.name)} /></h1>
           
           <p className="mt-1 text-4xl font-black text-[#65df68]">{getTrendEcoPrice(product)} {product.currency}</p>
-          <p className="mt-1 text-sm font-bold text-[#9aee96]">Cena <BrandName /></p>
+          <p className="mt-1 text-sm font-bold text-[#9aee96]">{product.catalogFallback ? "Ostatnia zapisana cena — do potwierdzenia" : <>Cena <BrandName /></>}</p>
           <p className="mt-3 text-neutral-300">{product.stock > 0 ? `Dostępne: ${product.stock} szt.` : "Sprawdź aktualną dostępność"}</p>
           <div className="mt-8 grid gap-3">
             <div className="grid gap-2 rounded-xl border border-[#65df68]/30 bg-[#65df68]/10 p-3 text-center">

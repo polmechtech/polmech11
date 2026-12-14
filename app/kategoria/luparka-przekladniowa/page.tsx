@@ -2,7 +2,7 @@ import BrandText, { BrandName } from "@/components/BrandText";
 import type { Metadata } from "next";
 import { getGearboxOffers, getOfferPath, getTrendEcoPrice, getDisplayProductName } from "@/lib/allegroOffers";
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Łuparka przekładniowa 400V 3kW do drewna | 2 kliny | POLMECH.TECH",
@@ -87,7 +87,7 @@ export default async function CategoryPage() {
             {products.map((product) => (
               <a key={product.id} href={getOfferPath(product)} className="rounded-2xl border border-[#65df68]/15 bg-[#0a1713] p-5 transition hover:border-[#65df68]">
                 <h3 className="text-xl font-black"><BrandText text={getDisplayProductName(product.name)} /></h3>
-                <p className="mt-2 text-neutral-400">Cena <BrandName />: {getTrendEcoPrice(product)} {product.currency} · Dostępne: {product.stock} szt.</p>
+                <p className="mt-2 text-neutral-400">{product.catalogFallback ? "Ostatnia zapisana cena (do potwierdzenia)" : "Cena POLMECH.TECH"}: {getTrendEcoPrice(product)} {product.currency} · {product.stock > 0 ? `Dostępne: ${product.stock} szt.` : "Sprawdź dostępność"}</p>
               </a>
             ))}
           </div>

@@ -1,3 +1,5 @@
+import catalogSnapshot from "./polmech-catalog-snapshot.json";
+
 export type AllegroProduct = {
   id: string;
   name: string;
@@ -7,6 +9,7 @@ export type AllegroProduct = {
   price: string;
   currency: string;
   stock: number;
+  catalogFallback?: boolean;
   url: string;
   category?: string;
   description?: string;
@@ -135,25 +138,35 @@ export function getTrendEcoPrice(product: Pick<AllegroProduct, "price">) {
   return String(product.price);
 }
 
+function fallbackProducts(): AllegroProduct[] {
+  return (catalogSnapshot as AllegroProduct[])
+    .filter((product) => !EXCLUDED_OFFER_IDS.has(product.id) && isGearboxOffer(product))
+    .map((product) => ({ ...product, stock: 0, catalogFallback: true }));
+}
+
 export async function getGearboxOffers(): Promise<AllegroProduct[]> {
   try {
     const response = await fetch(SOURCE_URL, {
-      next: { revalidate: 3600 },
+      next: { revalidate: 300 },
       headers: { Accept: "application/json" },
     });
 
-    if (!response.ok) return [];
+    if (!response.ok) throw new Error("Catalog unavailable");
 
     const data = (await response.json()) as AllegroProduct[];
-    if (!Array.isArray(data)) return [];
+    if (!Array.isArray(data) || data.length === 0) throw new Error("Invalid catalog response");
 
-    return data
-      .filter((product) => !EXCLUDED_OFFER_IDS.has(product.id) && isGearboxOffer(product) && product.stock > 0)
+    const products = data
+      .filter((product) => !EXCLUDED_OFFER_IDS.has(product.id) && isGearboxOffer(product))
       .map((product) => product.id === "18878600668"
         ? { ...product, name: product.name.replace(/\s+do\s+łuparka\s*$/i, "").replace(/\s+do\s+łuparki\s*$/i, "").trim() + " do łuparki" }
         : product);
+    // Keep known out-of-stock product pages readable even when the upstream
+    // service omits unavailable offers. Do not mark an unconfirmed offer in stock.
+    const liveIds = new Set(products.map((product) => product.id));
+    return [...products, ...fallbackProducts().filter((product) => !liveIds.has(product.id))];
   } catch {
-    return [];
+    return fallbackProducts();
   }
 }
 
