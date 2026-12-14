@@ -1,3 +1,4 @@
+import ProductBreadcrumbs from "@/components/ProductBreadcrumbs";
 import OfferAddToCartButton from "@/components/OfferAddToCartButton";
 import HoverZoomImage from "@/components/HoverZoomImage";
 import BrandText, { BrandName } from "@/components/BrandText";
@@ -117,6 +118,7 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
 
   return (
     <main className="min-h-screen bg-[#07100d] px-4 py-10 text-white sm:px-6 sm:py-12">
+      <ProductBreadcrumbs category={{ name: "Łuparki przekładniowe", href: "/kategoria/luparka-przekladniowa" }} name={getDisplayProductName(product.name)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
       <article className="mx-auto grid max-w-6xl gap-10 overflow-hidden rounded-[2rem] border border-[#65df68]/15 bg-[#0b1a15] p-6 shadow-2xl shadow-black/30 md:grid-cols-2 md:p-10">
         <div>
