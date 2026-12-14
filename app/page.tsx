@@ -97,7 +97,7 @@ export default function Page() {
             <h2 className="mt-4 text-5xl font-black tracking-tight">Mechanicznie znaczy prościej</h2>
             <p className="mt-6 text-lg leading-relaxed text-neutral-600">Zamiast pompy, siłownika, przewodów i układu olejowego — przekładnia mechaniczna i silnik 400 V. Konstrukcja została pomyślana do szybkiej, powtarzalnej pracy.</p>
             <div className="mt-7 space-y-3 font-semibold">
-              <p>✓ brak układu hydraulicznego i wycieków oleju</p>
+              <p>✓ brak układu hydraulicznego i ryzyka wycieku oleju hydraulicznego</p>
               <p>✓ szybki, powtarzalny cykl pracy</p>
               <p>✓ drewno do ok. Ø 40 cm i długości do 50 cm</p>
               <p>✓ polski silnik PROMOTOR 3 kW / 400 V</p>

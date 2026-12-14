@@ -144,6 +144,11 @@ function fallbackProducts(): AllegroProduct[] {
     .map((product) => ({ ...product, stock: 0, catalogFallback: true }));
 }
 
+/** Stable product URLs for search crawlers, independent of upstream availability. */
+export function getSitemapProducts(): AllegroProduct[] {
+  return fallbackProducts();
+}
+
 export async function getGearboxOffers(): Promise<AllegroProduct[]> {
   try {
     const response = await fetch(SOURCE_URL, {
