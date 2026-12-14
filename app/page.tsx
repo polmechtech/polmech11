@@ -62,6 +62,7 @@ export default function Page() {
         </div>
       </section>
 
+      <aside aria-label="Rabat przy zakupie kilku produktów" className="mx-4 my-4 rounded-2xl border border-[#65df68] bg-white p-4 text-zinc-950 shadow-xl xl:fixed xl:right-4 xl:top-1/2 xl:z-40 xl:m-0 xl:w-64 xl:-translate-y-1/2"><details open><summary className="cursor-pointer text-center text-lg font-black text-red-600">RABAT DO 20%</summary><p className="mt-2 text-center font-black">Przy zakupie co najmniej dwóch różnych produktów!</p><p className="mt-2 text-sm">Rabat ustalamy wyłącznie telefonicznie.</p><a href="tel:+48512077770" className="mt-3 block rounded-lg bg-[#65df68] px-3 py-2 text-center font-black">Zadzwoń: +48 512 077 770</a></details></aside>
       <section id="zalety" className="border-b border-white/10 bg-[#091713]">
         <div className="mx-auto grid max-w-7xl gap-px md:grid-cols-5">
           {benefits.map(([icon,title,text]) => <div key={title} className="p-7"><span className="text-3xl text-[#6ee268]">{icon}</span><h3 className="mt-3 font-black">{title}</h3><p className="mt-2 text-sm leading-relaxed text-neutral-400">{text}</p></div>)}
